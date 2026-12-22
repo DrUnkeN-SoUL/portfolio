@@ -3,8 +3,9 @@ import { useCallback, useState, type ReactNode } from "react";
 import { SiteNav } from "@mathews/ui";
 import { AsciiPortrait, RevealText } from "@/components/AsciiPortrait";
 import { INTRO_SEEN_KEY, IntroName, PixelNameMark } from "@/components/IntroName";
+import { FeatureVisual } from "@/components/FeatureVisual";
 import { ProjectRow } from "@/components/ProjectRow";
-import { bio, community, links, projects, roles } from "@/data/portfolio";
+import { bio, community, features, links, projects, roles } from "@/data/portfolio";
 import {
   EMAIL,
   HOME_DESCRIPTION,
@@ -44,7 +45,7 @@ function SectionLabel({ children }: { children: ReactNode }) {
   );
 }
 
-const SECTION = "scroll-mt-20 py-14 md:py-20";
+const SECTION = "scroll-mt-20 py-12 md:py-16";
 const TEXT_LINK = "tap-area underline underline-offset-4 hover:no-underline";
 
 function Index() {
@@ -112,6 +113,9 @@ function Index() {
                 aria-label="Quick links"
                 className="mt-9 flex flex-wrap gap-x-6 gap-y-3 text-[0.8125rem] lowercase"
               >
+                <a href="#work" className={`${TEXT_LINK} text-amber`}>
+                  Work ↓
+                </a>
                 {links
                   .filter((link) => link.label !== "Writing")
                   .map((link) => (
@@ -130,6 +134,94 @@ function Index() {
           </div>
         </section>
 
+        <section id="work" className={SECTION}>
+          <SectionLabel>selected work</SectionLabel>
+          <div className="flex flex-col gap-20 md:gap-28">
+            {features.map((feature) => (
+              <article
+                key={feature.name}
+                className="work-feature grid grid-cols-1 items-center gap-7 md:grid-cols-2 md:gap-12"
+              >
+                <FeatureVisual visual={feature.visual} />
+                <div className="min-w-0">
+                  <p className="text-xs leading-relaxed text-muted-foreground">{feature.client}</p>
+                  <h3 className="mt-3 text-xl leading-snug tracking-tight text-balance md:text-2xl">
+                    {feature.name}
+                  </h3>
+                  {feature.story.map((paragraph) => (
+                    <p
+                      key={paragraph}
+                      className="mt-4 max-w-prose text-sm leading-relaxed text-foreground/75"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                  <p className="mt-5 text-xs leading-relaxed text-muted-foreground">
+                    {feature.tech}
+                  </p>
+                  {feature.links.length > 0 && (
+                    <p className="mt-5 flex flex-wrap gap-x-6 gap-y-3 text-sm">
+                      {feature.links.map((link) => (
+                        <a
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noreferrer noopener"
+                          className={TEXT_LINK}
+                        >
+                          {link.label} →
+                        </a>
+                      ))}
+                    </p>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section id="projects" className={SECTION}>
+          <SectionLabel>more projects</SectionLabel>
+          <ul className="flex flex-col">
+            {projects.map((project, i) => (
+              <ProjectRow key={project.name} project={project} index={i} />
+            ))}
+          </ul>
+        </section>
+
+        <section id="community" className={SECTION}>
+          <SectionLabel>talks &amp; community</SectionLabel>
+          <ul className="flex flex-col gap-7">
+            {community.map((item) => (
+              <li
+                key={item.what}
+                className="grid grid-cols-1 gap-2 md:grid-cols-[12rem_1fr] md:gap-8"
+              >
+                <span className="text-xs tracking-[0.16em] text-muted-foreground">{item.when}</span>
+                <div>
+                  <h3 className="text-[0.95rem] font-normal">
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className={TEXT_LINK}
+                      >
+                        {item.what} →
+                      </a>
+                    ) : (
+                      item.what
+                    )}
+                  </h3>
+                  <p className="mt-2 max-w-prose text-sm leading-relaxed text-foreground/75">
+                    {item.detail}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         <section id="journey" className={SECTION}>
           <SectionLabel>journey</SectionLabel>
           <ul className="flex flex-col gap-10">
@@ -144,7 +236,7 @@ function Index() {
                 <div className="flex flex-col gap-2">
                   <h3 className="text-[0.95rem] font-normal">{role.title}</h3>
                   <span className="text-[0.8125rem] text-muted-foreground">{role.org}</span>
-                  <p className="max-w-prose text-[0.8125rem] leading-relaxed text-muted-foreground">
+                  <p className="max-w-prose text-sm leading-relaxed text-foreground/75">
                     {role.line}
                   </p>
                 </div>
@@ -153,42 +245,23 @@ function Index() {
           </ul>
         </section>
 
-        <section id="projects" className={SECTION}>
-          <SectionLabel>projects</SectionLabel>
-          <ul className="flex flex-col">
-            {projects.map((project, i) => (
-              <ProjectRow key={project.name} project={project} index={i} />
-            ))}
-          </ul>
-        </section>
-
-        <section id="community" className={SECTION}>
-          <SectionLabel>community</SectionLabel>
-          <ul className="flex flex-col gap-4">
-            {community.map((item) => (
-              <li key={item} className="grid grid-cols-[2rem_1fr] items-baseline gap-2">
-                <span aria-hidden="true" className="text-xs text-muted-foreground">
-                  ▸
-                </span>
-                <p className="max-w-prose text-[0.8125rem] leading-relaxed">{item}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
         <section id="contact" className={SECTION}>
-          <SectionLabel>contact</SectionLabel>
-          <p className="max-w-md text-sm leading-8">
-            Open to remote, full-time and contract work — backend, platform and full-stack roles.
+          <h2 className="text-3xl leading-tight tracking-tight text-balance md:text-5xl">
+            Got an idea?
+            <span className="block text-amber">Let&rsquo;s build it together.</span>
+          </h2>
+          <p className="mt-7 max-w-lg text-sm leading-7 text-foreground/75">
+            A tool that should exist, a system that keeps falling over, a game for your next event.
+            Tell me what you&rsquo;re thinking, even if it&rsquo;s half-formed.
           </p>
-          <p className="mt-6 text-base">
-            <a href={`mailto:${EMAIL}`} className={TEXT_LINK}>
+          <p className="mt-7 text-base md:text-lg">
+            <a href={`mailto:${EMAIL}?subject=I%20have%20an%20idea`} className={TEXT_LINK}>
               {EMAIL}
             </a>
           </p>
           <ul className="mt-7 flex flex-wrap gap-x-7 gap-y-4 text-sm">
             {links
-              .filter((link) => !link.href.startsWith("mailto:"))
+              .filter((link) => link.label !== "Email" && link.label !== "Résumé")
               .map((link) => (
                 <li key={link.label}>
                   <a

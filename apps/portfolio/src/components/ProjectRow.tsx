@@ -47,7 +47,7 @@ export function ProjectRow({ project, index }: { project: Project; index: number
               open ? "translate-y-0" : "-translate-y-2"
             }`}
           >
-            <p className="max-w-prose text-[0.8125rem] leading-relaxed text-muted-foreground">
+            <p className="max-w-prose text-sm leading-relaxed text-foreground/75">
               <span className="mr-2 text-foreground">[/&gt; info</span>
               {project.info}
             </p>
