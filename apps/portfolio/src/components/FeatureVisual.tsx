@@ -9,16 +9,26 @@ const BLITZ_OUTPUT = `  Requests  sent=2464  ok=2464  fail=0  rate=100.0%
   HTTP codes  200=2464`;
 
 export function FeatureVisual({ visual }: { visual: Feature["visual"] }) {
-  if (visual === "glitch") {
+  if (visual === "devfest") {
     return (
-      <img
-        src="/work/glitch-in-kochi.webp"
-        alt="Title screen of Glitch in Kochi, a pixel platformer set on the Fort Kochi shore at dusk"
-        width={1280}
-        height={721}
-        loading="lazy"
-        className="work-visual h-auto w-full"
-      />
+      <div className="flex min-w-0 flex-col gap-4">
+        <img
+          src="/work/glitch-in-kochi.webp"
+          alt="Title screen of Glitch in Kochi, a pixel platformer set on the Fort Kochi shore at dusk"
+          width={1280}
+          height={721}
+          loading="lazy"
+          className="work-visual h-auto w-full"
+        />
+        <img
+          src="/work/devquest.webp"
+          alt="DevQuest join screen: Hunt the venue. Build, secure, scale."
+          width={855}
+          height={425}
+          loading="lazy"
+          className="work-visual h-auto w-full"
+        />
+      </div>
     );
   }
 

@@ -81,7 +81,7 @@ export const roles = [
 ];
 
 export type Feature = {
-  visual: "record" | "federation" | "glitch" | "blitz";
+  visual: "record" | "federation" | "devfest" | "blitz";
   name: string;
   client: string;
   story: string[];
@@ -118,18 +118,16 @@ export const features: Feature[] = [
     links: [],
   },
   {
-    visual: "glitch",
-    name: "Glitch in Kochi",
-    client: "DevFest Kochi, GDG Cochin · 2026",
+    visual: "devfest",
+    name: "One conference site, two games",
+    client: "Tech Lead, DevFest Kochi · GDG Cochin · 2026",
     story: [
-      "I led the tech team for DevFest Kochi: the event site, the live stage screens and this platformer, which had a prize leaderboard. Naturally, someone tried to hack it.",
-      "So the server stopped trusting scores. It replays every button press through the same game engine, 120 steps a second, and ranks what actually happened.",
+      "I was tech lead for DevFest Kochi. I maintained the main event site and made two games to go with it.",
+      "Glitch in Kochi hid behind the site's 404 page. Nobody announced it, but about 257 people found it and played 6,360 runs in eight days. When someone tried to hack the leaderboard, I made the server replay every run before ranking it.",
+      "DevQuest turned the venue into a treasure hunt played through your phone's camera. Its 103 players met each other 231 times and finished 671 challenges, with Gemini checking their answers.",
     ],
-    tech: "next.js, react, canvas, upstash redis",
-    links: [
-      { label: "Play it", href: "https://devfestkochi.in/game" },
-      { label: "Event site", href: "https://devfestkochi.in" },
-    ],
+    tech: "next.js, react, canvas, redis, node.js, postgresql, firebase, gemini, cloud run",
+    links: [{ label: "Event site", href: "https://devfestkochi.in" }],
   },
   {
     visual: "blitz",
@@ -204,6 +202,12 @@ export const projects: Project[] = [
 ];
 
 export const community: { when: string; what: string; detail: string; href?: string }[] = [
+  {
+    when: "Dec 2026",
+    what: "Tech Lead, DevFest Kochi",
+    detail: "Main event site and two games, GDG Cochin",
+    href: "https://devfestkochi.in",
+  },
   {
     when: "Dec 2026",
     what: "Small Model, Big Recall",

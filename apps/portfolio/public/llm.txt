@@ -21,10 +21,12 @@ Source: https://mediaoffice.ae/en/news/2026/january/21-01/cda-draws-record-parti
 Multi-tenant SaaS for cloud costs across AWS, GCP and Azure. Main contributor to the backend: per-tenant schema isolation, 20+ ingestion pipelines and secretless onboarding for all three clouds.
 Stack: Python, FastAPI, SQLAlchemy, SQS, OpenSearch, Athena, Glue, BigQuery, Terraform, Ansible, ECS Fargate, GKE
 
-### Glitch in Kochi and the DevFest Kochi 2026 site (GDG Cochin)
-Led the tech team. The game's leaderboard is protected by replaying each run's recorded inputs on the server.
-Stack: Next.js, React, Canvas, Upstash Redis
-Links: https://devfestkochi.in, https://devfestkochi.in/game
+### DevFest Kochi 2026 (GDG Cochin)
+Tech lead. Maintained the main event site and made two games:
+- Glitch in Kochi: a platformer hidden behind the site's 404 page. About 257 people found it and played 6,360 runs in eight days. The server replays every ranked run before scoring it.
+- DevQuest: a camera and location treasure hunt around the venue. 103 players, 231 in-person meetups and 671 completed challenges, with answers checked by Gemini.
+Stack: Next.js, React, Canvas, Redis, Node.js, PostgreSQL, Firebase, Gemini, Cloud Run
+Link: https://devfestkochi.in (the games closed after the event)
 
 ### blitz (open source, MIT)
 HTTP and WebSocket load tester with a live terminal dashboard, latency percentiles and YAML test pipelines.
