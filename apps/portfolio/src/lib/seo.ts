@@ -14,7 +14,7 @@ export const WEBSITE_ID = `${SITE.portfolio}/#website`;
 export const HOME_TITLE = "Mathews Shaji — Full-Stack & DevOps Engineer, Kochi, India";
 
 export const HOME_DESCRIPTION =
-  "Full-stack developer and DevOps engineer in Kochi, Kerala, India. Python, Go and FastAPI backend work, AWS, GCP and Azure. Open to remote and contract roles.";
+  "Full-stack developer and DevOps engineer in Kochi, Kerala, India. Builds Python and Go backends, multi-cloud infrastructure on AWS, GCP and Azure, and the occasional game.";
 
 export const OG_IMAGE = `${SITE.portfolio}/og-image.png`;
 export const OG_IMAGE_ALT = "Mathews Shaji — pixel M mark on a black background";
@@ -34,8 +34,6 @@ export const KEYWORDS = [
   "Azure",
   "platform engineer",
   "SRE",
-  "remote",
-  "contract",
   "Kochi",
   "Kerala",
   "India",

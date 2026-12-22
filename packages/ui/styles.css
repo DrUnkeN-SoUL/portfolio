@@ -795,13 +795,19 @@ html.is-scrolling *::-webkit-scrollbar-thumb {
   --brand-color: #0a66c2;
 }
 
-.post-prose a:is([href^="https://youtube.com"], [href^="https://www.youtube.com"], [href^="https://youtu.be"]) {
+.post-prose
+  a:is(
+    [href^="https://youtube.com"],
+    [href^="https://www.youtube.com"],
+    [href^="https://youtu.be"]
+  ) {
   --brand-content: "";
   --brand-icon: var(--icon-youtube);
   --brand-color: #ff0033;
 }
 
-.post-prose a:is([href^="https://x.com"], [href^="https://twitter.com"], [href^="https://www.twitter.com"]) {
+.post-prose
+  a:is([href^="https://x.com"], [href^="https://twitter.com"], [href^="https://www.twitter.com"]) {
   --brand-content: "";
   --brand-icon: var(--icon-x);
 }
@@ -812,7 +818,12 @@ html.is-scrolling *::-webkit-scrollbar-thumb {
   --brand-color: #f58025;
 }
 
-.post-prose a:is([href^="https://reddit.com"], [href^="https://www.reddit.com"], [href^="https://old.reddit.com"]) {
+.post-prose
+  a:is(
+    [href^="https://reddit.com"],
+    [href^="https://www.reddit.com"],
+    [href^="https://old.reddit.com"]
+  ) {
   --brand-content: "";
   --brand-icon: var(--icon-reddit);
   --brand-color: #ff4500;
@@ -865,4 +876,60 @@ html.is-scrolling *::-webkit-scrollbar-thumb {
 
 .quiet-scroll:hover::-webkit-scrollbar-thumb {
   background: oklch(1 0 0 / 14%);
+}
+
+/* Portfolio: selected work. */
+.work-visual {
+  min-height: 18rem;
+  min-width: 0;
+  border: 1px solid var(--color-border);
+  background-color: var(--color-card);
+}
+
+img.work-visual {
+  min-height: 0;
+}
+
+/* Scales with the panel so the longest line never needs to scroll. */
+.work-terminal {
+  container-type: inline-size;
+}
+
+.work-terminal pre {
+  padding: 1.5em;
+  font-size: min(2.6cqw, 0.875rem);
+  line-height: 1.7;
+}
+
+.federation-flow path {
+  animation: federation-flow 1.4s linear infinite;
+}
+
+@keyframes federation-flow {
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .federation-flow path {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .work-feature {
+      animation: work-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 45%;
+    }
+  }
+}
+
+@keyframes work-rise {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
 }
