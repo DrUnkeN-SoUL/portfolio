@@ -1,18 +1,6 @@
 export const bio = [
-  "Full-stack & DevOps engineer",
-  "based in Kochi, Kerala, India",
-  "",
-  "Python, Go and Rust",
-  "systems over frameworks",
-  "pipelines over dashboards",
-  "",
-  "Production deployments across",
-  "AWS, GCP and Azure — multi-tenant",
-  "APIs, data pipelines, observability",
-  "and the infrastructure around them",
-  "",
-  "One shipped project holds a",
-  "Guinness World Record",
+  "I work at Thoughtroutes, mostly on CloudPositive, our product that shows companies what they spend on AWS, GCP and Azure. I build the backend, and the part that gets set up inside each customer's own cloud.",
+  "I'm also the infrastructure and DevOps team for more than 20 customers on GCP, on-call included. I've built a sign-up platform for the Dubai Government and a warehouse system for a supermarket chain in Austria.",
 ];
 
 /**
@@ -25,6 +13,7 @@ export const skills = [
   "Go",
   "Rust",
   "TypeScript",
+  "Svelte",
   "React",
   "Next.js",
   "PostgreSQL",
@@ -44,121 +33,102 @@ export const skills = [
   "Grafana",
   "Loki",
   "eBPF",
-  "OpenAI",
   "Amazon Bedrock",
+  "Workload identity federation",
   "Multi-tenant architecture",
   "Observability",
 ];
 
-export const roles = [
-  {
-    period: "Dec 2025",
-    title: "Full-Stack Developer (Contract)",
-    org: "Thoughtroutes · CDA, Dubai Government",
-    line: "Built and deployed the official CDA platform that earned a Guinness World Record for highest online member participation.",
-  },
-  {
-    period: "2024 — Present",
-    title: "Observability Engineer",
-    org: "Thoughtroutes · Client Deployments",
-    line: "End-to-end observability: Prometheus alerting, Grafana dashboards, Loki aggregation, Beyla eBPF auto-instrumentation.",
-  },
-  {
-    period: "2024",
-    title: "Contract Full-Stack Developer",
-    org: "Exotic Green · Austria",
-    line: "Sole developer of a warehouse management system, through a multi-phase migration and a full v2 rebuild.",
-  },
-  {
-    period: "Nov 2023 — Present",
-    title: "Full-Stack Developer",
-    org: "Thoughtroutes · CloudPositive",
-    line: "Owned the backend of a multi-cloud cost governance SaaS — 20+ ingestion pipelines and secretless onboarding across three clouds.",
-  },
-  {
-    period: "Jun 2023 — Nov 2023",
-    title: "Full-Stack Developer",
-    org: "Xmigrate",
-    line: "FastAPI backend across 27+ modules, Keycloak SSO, React Flow topology dashboards and a Go eBPF replication agent.",
-  },
-  {
-    period: "May 2023 — Jun 2023",
-    title: "Web Developer Intern",
-    org: "Xmigrate",
-    line: "First production code shipped — REST endpoints, relational data models, integration testing.",
-  },
-  {
-    period: "2020 — 2023",
-    title: "BCA, Computer Applications",
-    org: "Mahatma Gandhi University",
-    line: "Bachelor's degree alongside self-directed systems, cloud and open-source work.",
-  },
-];
+export type Entry = { when: string; name: string; text: string; href?: string };
 
-export type Project = {
-  name: string;
-  year: string;
-  client: string;
-  info: string;
-  tech: string;
-  url?: string;
-  urlLabel?: string;
-};
-
-export const projects: Project[] = [
+export const projects: Entry[] = [
   {
-    name: "CloudPositive Cost Governance",
-    year: "2023—",
-    client: "Thoughtroutes · Enterprise Cost SaaS",
-    info: "Multi-tenant SaaS for cost monitoring across AWS, GCP and Azure. Per-tenant schema isolation, 20+ modular ingestion pipelines orchestrated via SQS, secretless onboarding (IAM roles, GCP service accounts, Azure AD admin consent + ARM provisioning), and an OpenAI cost-estimation engine with a 5-stage MCP pipeline and per-tenant cost attribution. Provisioned end to end with Terraform and Ansible on ECS Fargate and GKE.",
-    tech: "python, fastapi, sqlalchemy, ecs, sqs, athena, glue, opensearch, bigquery, terraform, helm, openai",
+    when: "Late 2025 to now",
+    name: "Infra and DevOps for 20+ customers",
+    text: "I'm their infrastructure and DevOps team on GCP. I set things up, keep them running and take the on-call.",
   },
   {
-    name: "Xmigrate eBPF Replicator",
-    year: "2023",
-    client: "Open Source · Cross-Cloud VM Migration",
-    info: "Live block-level VM disk replication using eBPF to detect source changes. 27+ FastAPI backend modules, Keycloak SSO, a multi-channel WebSocket dispatcher in Go, C-shared migration plugins for AWS, Azure, GCP and OCI, plus a Next.js React Flow topology dashboard.",
-    tech: "go, ebpf, python, fastapi, nextjs, keycloak, postgresql, ecs fargate",
-  },
-  {
-    name: "WMS & Auto-Compliance",
-    year: "2024",
-    client: "Exotic Green, Austria · Sole developer",
-    info: "Full warehouse inventory tracker for an Austrian supermarket chain. FastAPI backend with batch tracking, PDF compliance reports, an APScheduler cron with exponential backoff and a ZXing webcam barcode scanner. Containerised with Docker Compose and rebuilt in v2 with Vitest, Playwright and Web Vitals monitoring.",
-    tech: "fastapi, nextjs, postgresql, redis, cognito, docker, zxing, vitest, playwright",
-  },
-  {
-    name: "Sign Language Platform",
-    year: "2025",
-    client: "Thoughtroutes · Dubai Govt. CDA",
-    info: "Official government platform that earned a Guinness World Record for highest online member participation. Bilingual English/Arabic RTL portal with passwordless magic-link auth, event and quiz management, PostgreSQL audit logging and multi-stage Docker builds deployed on Azure.",
-    tech: "nextjs, typescript, postgresql, docker, azure, sendgrid, next-intl",
-    url: "https://dcsl.cda.gov.ae/en",
-    urlLabel: "dcsl.cda.gov.ae",
-  },
-  {
-    name: "AI Medicine Reminder Bot",
-    year: "2025",
-    client: "Personal Project · Serverless",
-    info: "Two-Lambda stateless/stateful architecture with checkpoint and replay for execution-state recovery, tracking medicine lifecycles with no external database and zero idle cost. Amazon Bedrock parses physical prescriptions through multimodal text and image input.",
-    tech: "python, durable functions, bedrock, lambda, telegram bot api",
-  },
-  {
+    when: "2025 to now",
     name: "blitz",
-    year: "2025",
-    client: "Open Source · MIT Licensed",
-    info: "HTTP and WebSocket stress testing CLI in Rust: real-time terminal dashboard, configurable RPM, p50/p95/p99 latency percentiles, multi-URL YAML pipelines and JSON reports. In progress — per-worker proxy rotation and Tor routing.",
-    tech: "rust, tokio, reqwest, tokio-tungstenite, cli",
-    url: "https://github.com/DrUnkeN-SoUL/blitz",
-    urlLabel: "github.com/DrUnkeN-SoUL/blitz",
+    text: "Hits an API with a lot of HTTP or WebSocket traffic to see how it holds up. Written in Rust, one 3 MB file.",
+    href: "https://github.com/DrUnkeN-SoUL/blitz",
+  },
+  {
+    when: "2026",
+    name: "Medicine reminder bot",
+    text: "Send it a photo of a prescription on Telegram and it reminds you when each dose is due. Python on Lambda.",
+  },
+  {
+    when: "2026",
+    name: "Parish Directory",
+    text: "Families, announcements and a blood donor list for a parish, in Malayalam and English. Runs on Cloudflare Workers.",
+  },
+  {
+    when: "2026",
+    name: "kind-demo",
+    text: "A three-node Kubernetes cluster for your laptop, with monitoring already set up.",
+    href: "https://github.com/DrUnkeN-SoUL/kind-demo",
+  },
+  {
+    when: "2026",
+    name: "ssh-portfolio",
+    text: "This site, but over SSH. Written in Go.",
+    href: "https://github.com/DrUnkeN-SoUL/ssh-portfolio",
   },
 ];
 
-export const community = [
-  "CCL — mentored 50+ candidates across networking, Python and cloud",
-  "Trained engineering interns at Thoughtroutes",
-  "AWS Community Group Kochi — volunteered at AWS Community Day 2025",
-  "CNCF Kochi — volunteered at Kubernetes Community Day 2026",
+export const community: Entry[] = [
+  {
+    when: "Dec 2026",
+    name: "Tech lead, DevFest Kochi",
+    text: "Looked after the main event site for GDG Cochin.",
+    href: "https://devfestkochi.in",
+  },
+  {
+    when: "Dec 2026",
+    name: "Small Model, Big Recall",
+    text: "Lightning talk at DevFest Kochi on on-device AI search.",
+    href: "https://devfestkochi.in/speakers",
+  },
+  {
+    when: "Nov 2026",
+    name: "EmbeddingGemma 2, hands on",
+    text: "A GDG Cochin workshop with three labs.",
+    href: "https://github.com/DrUnkeN-SoUL/embeddinggemma-2-workshop",
+  },
+  {
+    when: "Sep 2026",
+    name: "Federated Identity in the Cloud",
+    text: "Talk at AWS User Group Kochi on logging in between AWS, GCP and Azure without stored keys.",
+  },
+  {
+    when: "Ongoing",
+    name: "Mentoring",
+    text: "50+ people so far at CCL, in networking, Python and cloud.",
+  },
+];
+
+export const journey: Entry[] = [
+  {
+    when: "2023 to now",
+    name: "Thoughtroutes",
+    text: "Full-Stack Developer. CloudPositive, the Dubai platform, and the GCP infrastructure I run.",
+  },
+  {
+    when: "2024 to 2026",
+    name: "Exotic Green",
+    text: "Contract work for a company in Austria. I built its warehouse system on my own.",
+  },
+  {
+    when: "2023",
+    name: "Xmigrate",
+    text: "Joined as an intern, stayed as a Full-Stack Developer. We moved live machines from one cloud to another.",
+  },
+  {
+    when: "2020 to 2023",
+    name: "Mahatma Gandhi University",
+    text: "Studied for a Bachelor of Computer Applications.",
+  },
 ];
 
 // rel "me" marks identity links (GitHub, LinkedIn) for verification.

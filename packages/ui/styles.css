@@ -795,13 +795,19 @@ html.is-scrolling *::-webkit-scrollbar-thumb {
   --brand-color: #0a66c2;
 }
 
-.post-prose a:is([href^="https://youtube.com"], [href^="https://www.youtube.com"], [href^="https://youtu.be"]) {
+.post-prose
+  a:is(
+    [href^="https://youtube.com"],
+    [href^="https://www.youtube.com"],
+    [href^="https://youtu.be"]
+  ) {
   --brand-content: "";
   --brand-icon: var(--icon-youtube);
   --brand-color: #ff0033;
 }
 
-.post-prose a:is([href^="https://x.com"], [href^="https://twitter.com"], [href^="https://www.twitter.com"]) {
+.post-prose
+  a:is([href^="https://x.com"], [href^="https://twitter.com"], [href^="https://www.twitter.com"]) {
   --brand-content: "";
   --brand-icon: var(--icon-x);
 }
@@ -812,7 +818,12 @@ html.is-scrolling *::-webkit-scrollbar-thumb {
   --brand-color: #f58025;
 }
 
-.post-prose a:is([href^="https://reddit.com"], [href^="https://www.reddit.com"], [href^="https://old.reddit.com"]) {
+.post-prose
+  a:is(
+    [href^="https://reddit.com"],
+    [href^="https://www.reddit.com"],
+    [href^="https://old.reddit.com"]
+  ) {
   --brand-content: "";
   --brand-icon: var(--icon-reddit);
   --brand-color: #ff4500;
@@ -865,4 +876,45 @@ html.is-scrolling *::-webkit-scrollbar-thumb {
 
 .quiet-scroll:hover::-webkit-scrollbar-thumb {
   background: oklch(1 0 0 / 14%);
+}
+
+/* Portfolio: webcam frame in the warehouse scene. */
+.scan-frame {
+  --edge: linear-gradient(currentcolor 0 0);
+  background:
+    var(--edge) 0 0 / 32px 3px,
+    var(--edge) 0 0 / 3px 32px,
+    var(--edge) 100% 0 / 32px 3px,
+    var(--edge) 100% 0 / 3px 32px,
+    var(--edge) 0 100% / 32px 3px,
+    var(--edge) 0 100% / 3px 32px,
+    var(--edge) 100% 100% / 32px 3px,
+    var(--edge) 100% 100% / 3px 32px;
+  background-repeat: no-repeat;
+}
+
+.scan-flash {
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  background: #d92d20;
+  opacity: 0;
+  animation: scan-flash 0.7s ease-in-out;
+}
+
+@keyframes scan-flash {
+  from {
+    top: 0;
+    opacity: 1;
+  }
+  to {
+    top: 100%;
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scan-flash {
+    animation: none;
+  }
 }
