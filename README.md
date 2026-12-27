@@ -214,6 +214,8 @@ The Dockerfile installs the Bun workspace at the repo root, builds
 ## Content and SEO locations
 
 - Portfolio copy: `apps/portfolio/src/data/portfolio.ts`
+- Portfolio scroll scenes: `apps/portfolio/src/components/scenes/`, with their art in
+  `apps/portfolio/public/work/<scene>/`
 - Portfolio SEO (title, Open Graph, JSON-LD): `apps/portfolio/src/lib/seo.ts`, used by
   `apps/portfolio/src/routes/index.tsx` and `__root.tsx`
 - Blog routes: `apps/blog/src/routes/`

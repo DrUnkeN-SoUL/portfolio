@@ -16,6 +16,8 @@
 }
 
 @custom-variant dark (&:is(.dark *));
+/* Room for the contact portrait beside the words instead of below them. */
+@custom-variant wide (@media (min-aspect-ratio: 6/5));
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);
@@ -878,58 +880,43 @@ html.is-scrolling *::-webkit-scrollbar-thumb {
   background: oklch(1 0 0 / 14%);
 }
 
-/* Portfolio: selected work. */
-.work-visual {
-  min-height: 18rem;
-  min-width: 0;
-  border: 1px solid var(--color-border);
-  background-color: var(--color-card);
+/* Portfolio: webcam frame in the warehouse scene. */
+.scan-frame {
+  --edge: linear-gradient(currentcolor 0 0);
+  background:
+    var(--edge) 0 0 / 32px 3px,
+    var(--edge) 0 0 / 3px 32px,
+    var(--edge) 100% 0 / 32px 3px,
+    var(--edge) 100% 0 / 3px 32px,
+    var(--edge) 0 100% / 32px 3px,
+    var(--edge) 0 100% / 3px 32px,
+    var(--edge) 100% 100% / 32px 3px,
+    var(--edge) 100% 100% / 3px 32px;
+  background-repeat: no-repeat;
 }
 
-img.work-visual {
-  min-height: 0;
+.scan-flash {
+  position: absolute;
+  inset-inline: 0;
+  height: 2px;
+  background: #d92d20;
+  opacity: 0;
+  animation: scan-flash 0.7s ease-in-out;
 }
 
-/* Scales with the panel so the longest line never needs to scroll. */
-.work-terminal {
-  container-type: inline-size;
-}
-
-.work-terminal pre {
-  padding: 1.5em;
-  font-size: min(2.6cqw, 0.875rem);
-  line-height: 1.7;
-}
-
-.federation-flow path {
-  animation: federation-flow 1.4s linear infinite;
-}
-
-@keyframes federation-flow {
+@keyframes scan-flash {
+  from {
+    top: 0;
+    opacity: 1;
+  }
   to {
-    stroke-dashoffset: -28;
+    top: 100%;
+    opacity: 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .federation-flow path {
+  .scan-flash {
     animation: none;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .work-feature {
-      animation: work-rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 45%;
-    }
-  }
-}
-
-@keyframes work-rise {
-  from {
-    opacity: 0;
-    transform: translateY(2.5rem);
   }
 }

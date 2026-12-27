@@ -1,6 +1,6 @@
 # Mathews Shaji
 
-Full-Stack & DevOps Engineer in Kochi, Kerala, India (UTC+5:30).
+Forward deployed engineer in Kochi, Kerala, India (UTC+5:30).
 
 - Website: https://mathewsshaji.com
 - Blog: https://blog.mathewsshaji.com
@@ -17,16 +17,17 @@ Built and deployed the registration platform for the virtual class that set a Gu
 Stack: Next.js, TypeScript, PostgreSQL, Docker, Azure
 Source: https://mediaoffice.ae/en/news/2026/january/21-01/cda-draws-record-participation-at-dubai-communicates-in-sign-language-virtual-session
 
-### CloudPositive (Thoughtroutes, 2023 to present)
+### CloudPositive (a Thoughtroutes product, 2023 to present)
 Multi-tenant SaaS for cloud costs across AWS, GCP and Azure. Main contributor to the backend: per-tenant schema isolation, 20+ ingestion pipelines and secretless onboarding for all three clouds.
 Stack: Python, FastAPI, SQLAlchemy, SQS, OpenSearch, Athena, Glue, BigQuery, Terraform, Ansible, ECS Fargate, GKE
 
+### Infrastructure for one app serving 20 to 30 clients (Thoughtroutes, late 2025 to present)
+Runs all of its infrastructure on GCP, including on-call, working with its developers. Monitoring is one part of it.
+Stack: GCP, Prometheus, Grafana, Loki, Beyla
+
 ### DevFest Kochi 2026 (GDG Cochin)
-Tech lead. Maintained the main event site and made two games:
-- Glitch in Kochi: a platformer hidden behind the site's 404 page. About 257 people found it and played 6,360 runs in eight days. The server replays every ranked run before scoring it.
-- DevQuest: a camera and location treasure hunt around the venue. 103 players, 231 in-person meetups and 671 completed challenges, with answers checked by Gemini.
-Stack: Next.js, React, Canvas, Redis, Node.js, PostgreSQL, Firebase, Gemini, Cloud Run
-Link: https://devfestkochi.in (the games closed after the event)
+Tech lead. Maintained the main event site.
+Link: https://devfestkochi.in
 
 ### blitz (open source, MIT)
 HTTP and WebSocket load tester with a live terminal dashboard, latency percentiles and YAML test pipelines.

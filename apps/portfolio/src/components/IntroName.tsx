@@ -18,13 +18,13 @@ export const INTRO_SEEN_KEY = "intro-seen";
 const ROWS = 7;
 
 // Milliseconds.
-const BUILD_START = 100;
-const BUILD_END = 900;
-const INVERT_START = 950;
-const INVERT_DURATION = 850;
+const BUILD_START = 150;
+const BUILD_END = 1600;
+const INVERT_START = 1900;
+const INVERT_DURATION = 2000;
 const INVERT_END = INVERT_START + INVERT_DURATION;
-const DOCK_START = 1850;
-const DOCK_DURATION = 650;
+const DOCK_START = 4100;
+const DOCK_DURATION = 1200;
 
 // Ring Storm: width of the travelling wavefront, and how many steps a tile grows in.
 const STORM_BAND = 0.2;

@@ -1,14 +1,6 @@
 export const bio = [
-  "I build backends, cloud infrastructure",
-  "and the occasional pixel game",
-  "from Kochi, Kerala",
-  "",
-  "Most days that means CloudPositive:",
-  "cloud costs across AWS, GCP and Azure,",
-  "one API, many tenants",
-  "",
-  "One project I shipped helped set a",
-  "Guinness World Record",
+  "I work at Thoughtroutes, mostly on CloudPositive, our product that shows companies what they spend on AWS, GCP and Azure. I build the backend, and the part that gets set up inside each customer's own cloud.",
+  "I also run the GCP infrastructure for an app used by 20 to 30 clients, on-call included. I've built a sign-up platform for the Dubai Government and a warehouse system for a supermarket chain in Austria.",
 ];
 
 /**
@@ -47,193 +39,95 @@ export const skills = [
   "Observability",
 ];
 
-export const roles = [
-  {
-    period: "Nov 2023 — Present",
-    title: "Full-Stack Developer",
-    org: "Thoughtroutes",
-    line: "Main contributor to the CloudPositive backend. Also built the sign language platform for Dubai's Community Development Authority, and run Prometheus, Grafana, Loki and Beyla (eBPF) monitoring for client environments.",
-  },
-  {
-    period: "2024 — 2026",
-    title: "Full-Stack Developer, Contract",
-    org: "Exotic Green · Austria",
-    line: "Sole developer of a supermarket chain's warehouse system, from the first FastAPI version to a ground-up rebuild in Go and Svelte.",
-  },
-  {
-    period: "Jun 2023 — Nov 2023",
-    title: "Full-Stack Developer",
-    org: "Xmigrate",
-    line: "FastAPI backend, Keycloak single sign-on and React Flow dashboards for moving live VMs between clouds.",
-  },
-  {
-    period: "May 2023 — Jun 2023",
-    title: "Web Developer Intern",
-    org: "Xmigrate",
-    line: "First production code: API endpoints for the migration backend.",
-  },
-  {
-    period: "2020 — 2023",
-    title: "BCA, Computer Applications",
-    org: "Mahatma Gandhi University",
-    line: "Bachelor's degree, alongside self-taught systems and cloud work.",
-  },
-];
+export type Entry = { when: string; name: string; text: string; href?: string };
 
-export type Feature = {
-  visual: "record" | "federation" | "devfest" | "blitz";
-  name: string;
-  client: string;
-  story: string[];
-  tech: string;
-  links: { label: string; href: string }[];
-};
-
-export const features: Feature[] = [
+export const projects: Entry[] = [
   {
-    visual: "record",
-    name: "The sign language class that broke a world record",
-    client: "Dubai Government, CDA · 2025",
-    story: [
-      "Dubai wanted to teach Emirati Sign Language to more people at once than anyone had before. I built and deployed the platform they signed up on, in English and right-to-left Arabic, with passwordless login.",
-      "The hard part was the certificates. Arabic text rendered badly when browsers generated them, so I moved the job to headless Chrome on the server.",
-    ],
-    tech: "next.js, typescript, postgresql, docker, azure",
-    links: [
-      {
-        label: "Dubai Media Office",
-        href: "https://mediaoffice.ae/en/news/2026/january/21-01/cda-draws-record-participation-at-dubai-communicates-in-sign-language-virtual-session",
-      },
-    ],
+    when: "Late 2025 to now",
+    name: "One app, 20 to 30 clients",
+    text: "I run all of its infrastructure on GCP and take the on-call, working with its developers. Prometheus, Grafana, Loki and Beyla tell me when something is wrong.",
   },
   {
-    visual: "federation",
-    name: "Three clouds, no shared secrets",
-    client: "CloudPositive · 2023 — now",
-    story: [
-      "CloudPositive reads a company's cloud bills across AWS, GCP and Azure. Nobody wants to hand over access keys for that, so I built onboarding that never asks for them. Behind it sit 20+ ingestion pipelines and a separate schema for every tenant.",
-      "I also got keyless login working in all six directions between the three clouds. That became a talk at AWS User Group Kochi.",
-    ],
-    tech: "python, fastapi, sqs, opensearch, bigquery, terraform, ecs, gke",
-    links: [],
-  },
-  {
-    visual: "devfest",
-    name: "One conference site, two games",
-    client: "Tech Lead, DevFest Kochi · GDG Cochin · 2026",
-    story: [
-      "I was tech lead for DevFest Kochi. I maintained the main event site and made two games to go with it.",
-      "Glitch in Kochi hid behind the site's 404 page. Nobody announced it, but about 257 people found it and played 6,360 runs in eight days. When someone tried to hack the leaderboard, I made the server replay every run before ranking it.",
-      "DevQuest turned the venue into a treasure hunt played through your phone's camera. Its 103 players met each other 231 times and finished 671 challenges, with Gemini checking their answers.",
-    ],
-    tech: "next.js, react, canvas, redis, node.js, postgresql, firebase, gemini, cloud run",
-    links: [{ label: "Event site", href: "https://devfestkochi.in" }],
-  },
-  {
-    visual: "blitz",
+    when: "2025 to now",
     name: "blitz",
-    client: "Open source, MIT · 2025 — now",
-    story: [
-      "A load tester for HTTP and WebSockets that fits in one 3 MB binary. Point it at a URL and watch latency percentiles move while it runs.",
-      "Describe several tests in a YAML file and it works as a pass or fail step in CI.",
-    ],
-    tech: "rust, tokio, reqwest, tokio-tungstenite",
-    links: [{ label: "Source", href: "https://github.com/DrUnkeN-SoUL/blitz" }],
-  },
-];
-
-export type Project = {
-  name: string;
-  year: string;
-  client: string;
-  info: string;
-  tech: string;
-  url?: string;
-  urlLabel?: string;
-};
-
-export const projects: Project[] = [
-  {
-    name: "Warehouse system",
-    year: "2024—26",
-    client: "Exotic Green, Austria · Sole developer",
-    info: "Tracks stock, expiry dates and compliance checks for an Austrian supermarket chain, with barcode scanning from a webcam and PDF reports. It started on FastAPI and Next.js. In 2026 I rebuilt it from scratch in Go and Svelte.",
-    tech: "go, svelte, postgresql, redis, docker, fastapi, nextjs",
+    text: "Hits an API with a lot of HTTP or WebSocket traffic to see how it holds up. Written in Rust, one 3 MB file.",
+    href: "https://github.com/DrUnkeN-SoUL/blitz",
   },
   {
+    when: "2026",
     name: "Medicine reminder bot",
-    year: "2026",
-    client: "Personal project · Serverless",
-    info: "Send a Telegram bot a photo of a prescription and it reminds you when each dose is due. There is no database and no server: a durable Lambda function holds the state and sleeps, for free, until the next dose or message wakes it.",
-    tech: "python, lambda durable functions, bedrock, telegram bot api",
+    text: "Send it a photo of a prescription on Telegram and it reminds you when each dose is due. Python on Lambda.",
   },
   {
+    when: "2026",
     name: "Parish Directory",
-    year: "2026",
-    client: "Personal project · English and Malayalam",
-    info: "An offline-friendly directory for Kerala parishes: families, announcements, a blood donor list and a printable booklet. The whole thing fits in Cloudflare's free tier.",
-    tech: "typescript, cloudflare workers, d1, r2, queues, workers ai",
+    text: "Families, announcements and a blood donor list for a parish, in Malayalam and English. Runs on Cloudflare Workers.",
   },
   {
-    name: "Xmigrate",
-    year: "2023",
-    client: "Cross-cloud VM migration",
-    info: "A platform for moving live virtual machines between clouds. I worked on the FastAPI backend, Keycloak single sign-on and the topology dashboard, and tested migrations end to end, including its eBPF disk replication.",
-    tech: "python, fastapi, nextjs, keycloak, postgresql, ecs fargate",
-  },
-  {
+    when: "2026",
     name: "kind-demo",
-    year: "2026",
-    client: "Open source · Kubernetes observability",
-    info: "A three-node Kubernetes cluster on your laptop with metrics, logs, alerts and dashboards already wired up, exposed through the Gateway API instead of Ingress.",
-    tech: "kubernetes, envoy gateway, prometheus, grafana, loki, alloy, go",
-    url: "https://github.com/DrUnkeN-SoUL/kind-demo",
-    urlLabel: "github.com/DrUnkeN-SoUL/kind-demo",
+    text: "A three-node Kubernetes cluster for your laptop, with monitoring already set up.",
+    href: "https://github.com/DrUnkeN-SoUL/kind-demo",
   },
   {
+    when: "2026",
     name: "ssh-portfolio",
-    year: "2026",
-    client: "Open source · Terminal app",
-    info: "This portfolio's sibling, served over SSH: a synthwave intro, a fake boot sequence and tabs you move through with the keyboard.",
-    tech: "go, bubble tea, wish, lip gloss",
-    url: "https://github.com/DrUnkeN-SoUL/ssh-portfolio",
-    urlLabel: "github.com/DrUnkeN-SoUL/ssh-portfolio",
+    text: "This site, but over SSH. Written in Go.",
+    href: "https://github.com/DrUnkeN-SoUL/ssh-portfolio",
   },
 ];
 
-export const community: { when: string; what: string; detail: string; href?: string }[] = [
+export const community: Entry[] = [
   {
     when: "Dec 2026",
-    what: "Tech Lead, DevFest Kochi",
-    detail: "Main event site and two games, GDG Cochin",
+    name: "Tech lead, DevFest Kochi",
+    text: "Looked after the main event site for GDG Cochin.",
     href: "https://devfestkochi.in",
   },
   {
     when: "Dec 2026",
-    what: "Small Model, Big Recall",
-    detail: "Lightning talk on on-device AI search, DevFest Kochi",
+    name: "Small Model, Big Recall",
+    text: "Lightning talk at DevFest Kochi on on-device AI search.",
     href: "https://devfestkochi.in/speakers",
   },
   {
     when: "Nov 2026",
-    what: "EmbeddingGemma 2, hands on",
-    detail: "Workshop with three labs, GDG Cochin",
+    name: "EmbeddingGemma 2, hands on",
+    text: "A GDG Cochin workshop with three labs.",
     href: "https://github.com/DrUnkeN-SoUL/embeddinggemma-2-workshop",
   },
   {
     when: "Sep 2026",
-    what: "Federated Identity in the Cloud",
-    detail: "Talk, AWS User Group Kochi",
+    name: "Federated Identity in the Cloud",
+    text: "Talk at AWS User Group Kochi on logging in between AWS, GCP and Azure without stored keys.",
   },
   {
     when: "Ongoing",
-    what: "Mentoring at CCL",
-    detail: "50+ people so far, across networking, Python and cloud",
+    name: "Mentoring",
+    text: "50+ people so far at CCL, in networking, Python and cloud.",
+  },
+];
+
+export const journey: Entry[] = [
+  {
+    when: "2020 to 2023",
+    name: "Mahatma Gandhi University",
+    text: "Studied for a Bachelor of Computer Applications.",
   },
   {
-    when: "2025 — 26",
-    what: "Volunteering",
-    detail: "AWS Community Day Kochi and Kubernetes Community Day",
+    when: "2023",
+    name: "Xmigrate",
+    text: "Joined as an intern, stayed as a Full-Stack Developer. We moved live machines from one cloud to another.",
+  },
+  {
+    when: "2024 to 2026",
+    name: "Exotic Green",
+    text: "Contract work for a company in Austria. I built its warehouse system on my own.",
+  },
+  {
+    when: "2023 to now",
+    name: "Thoughtroutes",
+    text: "Full-Stack Developer. CloudPositive, the Dubai platform, and the GCP infrastructure I run.",
   },
 ];
 

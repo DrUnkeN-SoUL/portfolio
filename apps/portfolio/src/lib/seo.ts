@@ -11,16 +11,17 @@ export const HOME_URL = `${SITE.portfolio}/`;
 export const PERSON_ID = `${SITE.portfolio}/#person`;
 export const WEBSITE_ID = `${SITE.portfolio}/#website`;
 
-export const HOME_TITLE = "Mathews Shaji — Full-Stack & DevOps Engineer, Kochi, India";
+export const HOME_TITLE = "Mathews Shaji, Forward Deployed Engineer in Kochi, India";
 
 export const HOME_DESCRIPTION =
-  "Full-stack developer and DevOps engineer in Kochi, Kerala, India. Builds Python and Go backends, multi-cloud infrastructure on AWS, GCP and Azure, and the occasional game.";
+  "Engineer in Kochi, India. Works on CloudPositive (cloud costs across AWS, GCP and Azure), and has built software for the Dubai Government and a supermarket chain in Austria.";
 
 export const OG_IMAGE = `${SITE.portfolio}/og-image.png`;
 export const OG_IMAGE_ALT = "Mathews Shaji — pixel M mark on a black background";
 
 export const KEYWORDS = [
   "Mathews Shaji",
+  "forward deployed engineer",
   "full-stack developer",
   "full stack engineer",
   "DevOps engineer",
