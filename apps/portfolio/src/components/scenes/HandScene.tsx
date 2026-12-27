@@ -11,10 +11,12 @@ const noise = (i: number) => Math.abs(Math.sin(i * 127.1 + 3.7) * 43758.5453) % 
 
 type Seat = { x: number; y: number; size: number; hand: number };
 type Crowd = {
-  seats: Seat[];
+  /** Where everyone sits. A phone shows one letter at a time, so the crowd moves between three. */
+  forms: Seat[][];
   focus: Seat;
   /** The gap between hands. */
   pitch: number;
+  wide: boolean;
   letters: { x: number; y: number; size: number }[];
   /** The sprite at halving sizes, so small hands stay crisp while zooming. */
   mips: { source: CanvasImageSource; tile: number }[];
@@ -22,12 +24,12 @@ type Crowd = {
 
 /** Seats 6,000 small hands so that together they form the three signs for Dubai. */
 function buildCrowd(image: HTMLImageElement, width: number, height: number): Crowd | null {
-  // Letters sit above a row of hands, or beside a column of them on a tall phone screen.
+  // A row of three hands with their letters above, or one hand as wide as a phone screen.
   const wide = width > height * 0.8;
-  const box = wide ? Math.min(width * 0.31, height * 0.56) : Math.min(width * 0.6, height * 0.195);
+  const box = wide ? Math.min(width * 0.31, height * 0.56) : Math.min(width * 1.2, height * 0.56);
   const spots = LETTERS.map((_, i) => ({
-    x: wide ? width / 2 + (1 - i) * box * 1.04 - box / 2 : width * 0.66 - box / 2,
-    y: wide ? height * 0.12 : height * 0.065 + i * box * 1.02,
+    x: wide ? width / 2 + (1 - i) * box * 1.04 - box / 2 : (width - box) / 2,
+    y: wide ? height * 0.12 : height * 0.3 - box / 2,
   }));
 
   const res = 200;
@@ -64,20 +66,33 @@ function buildCrowd(image: HTMLImageElement, width: number, height: number): Cro
       return seats;
     });
 
-  let low = 1;
-  let high = 80;
-  for (let i = 0; i < 18; i++) {
-    const mid = (low + high) / 2;
-    if (seatsAt(mid).flat().length > PEOPLE) low = mid;
-    else high = mid;
-  }
-  const letters = seatsAt(high);
-  const middle = spots[1];
-  if (!middle) return null;
+  const fit = (count: (pitch: number) => number) => {
+    let low = 1;
+    let high = 80;
+    for (let i = 0; i < 18; i++) {
+      const mid = (low + high) / 2;
+      if (count(mid) > PEOPLE) low = mid;
+      else high = mid;
+    }
+    return { low, high };
+  };
+  const pitch = fit((p) => (wide ? seatsAt(p).flat() : (seatsAt(p)[0] ?? [])).length).high;
+  // Every letter seats the same number of people, so nobody appears or leaves on the way.
+  const forms = wide
+    ? [seatsAt(pitch).flat()]
+    : LETTERS.map((_, letter) => {
+        const seats = seatsAt(fit((p) => seatsAt(p)[letter]?.length ?? 0).low)[letter] ?? [];
+        return Array.from(
+          { length: PEOPLE },
+          (_, i) => seats[Math.floor((i * seats.length) / PEOPLE)],
+        ).filter((seat) => seat !== undefined);
+      });
+  const palm = wide
+    ? { x: width / 2 + box * 0.05, y: height * 0.12 + box * 0.58 }
+    : { x: width / 2 - box * 0.12, y: height * 0.3 + box * 0.12 };
   // Start on one hand deep in the palm, so pulling back finds other signs on every side.
-  const fromPalm = (seat: Seat) =>
-    Math.hypot(seat.x - middle.x - box * 0.55, seat.y - middle.y - box * 0.58);
-  const focus = letters[1]?.reduce((best, seat) => (fromPalm(seat) < fromPalm(best) ? seat : best));
+  const fromPalm = (seat: Seat) => Math.hypot(seat.x - palm.x, seat.y - palm.y);
+  const focus = forms[0]?.reduce((best, seat) => (fromPalm(seat) < fromPalm(best) ? seat : best));
   if (!focus) return null;
   focus.hand = 3;
 
@@ -92,13 +107,14 @@ function buildCrowd(image: HTMLImageElement, width: number, height: number): Cro
   }
 
   return {
-    seats: letters.flat(),
+    forms,
     focus,
-    pitch: high,
+    pitch,
+    wide,
     letters: spots.map(({ x, y }) =>
       wide
         ? { x: x + box / 2, y: y + box * 0.02, size: box * 0.14 }
-        : { x: width * 0.2, y: y + box * 0.62, size: box * 0.42 },
+        : { x: width / 2, y: height * 0.59, size: width * 0.15 },
     ),
     mips,
   };
@@ -114,9 +130,9 @@ export function HandScene() {
   const paint = useCallback(() => {
     const ctx = canvasRef.current?.getContext("2d");
     if (!ctx || !crowd.current) return;
-    const { seats, focus, pitch, letters, mips } = crowd.current;
+    const { forms, focus, pitch, wide, letters, mips } = crowd.current;
     const { width, height } = ctx.canvas;
-    const t = clamp((progress.current - 0.04) / 0.78);
+    const t = clamp((progress.current - 0.04) / (wide ? 0.78 : 0.46));
     const pull = t * t * (3 - 2 * t);
     // Up close every hand is the same size with plenty of paper around it. The sizes that shade
     // the big signs only come in as the camera pulls back.
@@ -129,7 +145,26 @@ export function HandScene() {
     const cy = (height * 0.34 - zoom * focus.y) / (1 - zoom);
 
     ctx.clearRect(0, 0, width, height);
-    for (const seat of seats) {
+    // On a phone the crowd then walks from the first letter to the second, and on to the third.
+    const step = wide ? 0 : progress.current > 0.77 ? 1 : 0;
+    const walk = wide ? 0 : clamp((progress.current - (step ? 0.79 : 0.56)) / 0.16);
+    const from = forms[step] ?? [];
+    const to = forms[step + 1] ?? from;
+    for (let i = 0; i < from.length; i++) {
+      let seat = from[i];
+      const next = to[i];
+      if (!seat || !next) continue;
+      if (walk) {
+        const late = clamp(walk * 1.7 - (i / from.length) * 0.6 - noise(i) * 0.1);
+        const e = late * late * (3 - 2 * late);
+        const drift = Math.sin(e * Math.PI) * width * 0.05;
+        seat = {
+          x: seat.x + (next.x - seat.x) * e + (noise(i + 9000) - 0.5) * drift,
+          y: seat.y + (next.y - seat.y) * e + (noise(i + 18000) - 0.5) * drift,
+          size: seat.size + (next.size - seat.size) * e,
+          hand: forms[0]?.[i]?.hand ?? seat.hand,
+        };
+      } else if (step) seat = { ...seat, hand: forms[0]?.[i]?.hand ?? seat.hand };
       const size = (loose * (1 - shade) + seat.size * shade) * scale;
       const x = cx + (seat.x - cx) * scale - size / 2;
       const y = cy + (seat.y - cy) * scale - size / 2;
@@ -144,6 +179,18 @@ export function HandScene() {
 
     ctx.fillStyle = "#2b2a22";
     ctx.textAlign = "center";
+    if (!wide) {
+      // One word growing from the right, so its letters join up the way Arabic is written.
+      const { y = 0, size = 0 } = letters[0] ?? {};
+      const p = progress.current;
+      ctx.font = `${size}px "JetBrains Mono", "Noto Naskh Arabic", serif`;
+      const end = (width + ctx.measureText(LETTERS.join("")).width) / 2;
+      ctx.textAlign = "right";
+      ctx.globalAlpha = clamp((p - 0.48) / 0.05);
+      ctx.fillText(LETTERS.slice(0, p > 0.91 ? 3 : p > 0.68 ? 2 : 1).join(""), end, y);
+      ctx.globalAlpha = 1;
+      return;
+    }
     letters.forEach(({ x, y, size }, i) => {
       ctx.globalAlpha = clamp((progress.current - 0.82 - i * 0.04) / 0.06);
       ctx.font = `${size}px "JetBrains Mono", "Noto Naskh Arabic", serif`;
@@ -183,7 +230,10 @@ export function HandScene() {
   }, [paint]);
 
   return (
-    <section ref={sectionRef} className="relative h-[340svh] motion-reduce:h-svh">
+    <section
+      ref={sectionRef}
+      className="relative h-[340svh] max-md:h-[440svh] motion-reduce:h-svh!"
+    >
       <div className="sticky top-0 h-svh overflow-hidden">
         <canvas
           ref={canvasRef}
@@ -191,7 +241,7 @@ export function HandScene() {
           aria-label="6,000 small signing hands that together form the Arabic signs for Dubai"
           className="absolute inset-0 size-full"
         />
-        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#e8e4d3] from-55% to-transparent pt-12 pb-5 md:pt-32 md:pb-14">
+        <div className="absolute inset-x-0 bottom-0 bg-linear-to-t from-[#e8e4d3] from-55% to-transparent pt-12 max-md:from-94% max-md:pt-8 pb-5 md:pt-32 md:pb-14">
           <div className="mx-auto max-w-6xl px-5 md:px-10">
             <h2 className="max-w-4xl text-4xl leading-[1.02] font-medium tracking-[-0.05em] text-balance md:text-7xl">
               Dubai Communicates in Sign Language

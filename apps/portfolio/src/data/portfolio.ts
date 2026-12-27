@@ -1,6 +1,6 @@
 export const bio = [
   "I work at Thoughtroutes, mostly on CloudPositive, our product that shows companies what they spend on AWS, GCP and Azure. I build the backend, and the part that gets set up inside each customer's own cloud.",
-  "I also run the GCP infrastructure for an app used by 20 to 30 clients, on-call included. I've built a sign-up platform for the Dubai Government and a warehouse system for a supermarket chain in Austria.",
+  "I'm also the infrastructure and DevOps team for more than 20 customers on GCP, on-call included. I've built a sign-up platform for the Dubai Government and a warehouse system for a supermarket chain in Austria.",
 ];
 
 /**
@@ -44,8 +44,8 @@ export type Entry = { when: string; name: string; text: string; href?: string };
 export const projects: Entry[] = [
   {
     when: "Late 2025 to now",
-    name: "One app, 20 to 30 clients",
-    text: "I run all of its infrastructure on GCP and take the on-call, working with its developers. Prometheus, Grafana, Loki and Beyla tell me when something is wrong.",
+    name: "Infra and DevOps for 20+ customers",
+    text: "I'm their infrastructure and DevOps team on GCP. I set things up, keep them running and take the on-call.",
   },
   {
     when: "2025 to now",
@@ -110,14 +110,9 @@ export const community: Entry[] = [
 
 export const journey: Entry[] = [
   {
-    when: "2020 to 2023",
-    name: "Mahatma Gandhi University",
-    text: "Studied for a Bachelor of Computer Applications.",
-  },
-  {
-    when: "2023",
-    name: "Xmigrate",
-    text: "Joined as an intern, stayed as a Full-Stack Developer. We moved live machines from one cloud to another.",
+    when: "2023 to now",
+    name: "Thoughtroutes",
+    text: "Full-Stack Developer. CloudPositive, the Dubai platform, and the GCP infrastructure I run.",
   },
   {
     when: "2024 to 2026",
@@ -125,9 +120,14 @@ export const journey: Entry[] = [
     text: "Contract work for a company in Austria. I built its warehouse system on my own.",
   },
   {
-    when: "2023 to now",
-    name: "Thoughtroutes",
-    text: "Full-Stack Developer. CloudPositive, the Dubai platform, and the GCP infrastructure I run.",
+    when: "2023",
+    name: "Xmigrate",
+    text: "Joined as an intern, stayed as a Full-Stack Developer. We moved live machines from one cloud to another.",
+  },
+  {
+    when: "2020 to 2023",
+    name: "Mahatma Gandhi University",
+    text: "Studied for a Bachelor of Computer Applications.",
   },
 ];
 

@@ -16,8 +16,6 @@
 }
 
 @custom-variant dark (&:is(.dark *));
-/* Room for the contact portrait beside the words instead of below them. */
-@custom-variant wide (@media (min-aspect-ratio: 6/5));
 
 @theme inline {
   --radius-sm: calc(var(--radius) - 4px);

@@ -21,8 +21,8 @@ Source: https://mediaoffice.ae/en/news/2026/january/21-01/cda-draws-record-parti
 Multi-tenant SaaS for cloud costs across AWS, GCP and Azure. Main contributor to the backend: per-tenant schema isolation, 20+ ingestion pipelines and secretless onboarding for all three clouds.
 Stack: Python, FastAPI, SQLAlchemy, SQS, OpenSearch, Athena, Glue, BigQuery, Terraform, Ansible, ECS Fargate, GKE
 
-### Infrastructure for one app serving 20 to 30 clients (Thoughtroutes, late 2025 to present)
-Runs all of its infrastructure on GCP, including on-call, working with its developers. Monitoring is one part of it.
+### Infrastructure and DevOps for more than 20 customers (Thoughtroutes, late 2025 to present)
+Acts as their infrastructure and DevOps team on GCP, on-call included. Monitoring is one part of it.
 Stack: GCP, Prometheus, Grafana, Loki, Beyla
 
 ### DevFest Kochi 2026 (GDG Cochin)

@@ -5,10 +5,16 @@ import { AsciiPortrait, RevealText } from "@/components/AsciiPortrait";
 import { BeltScene } from "@/components/scenes/BeltScene";
 import { CloudScene } from "@/components/scenes/CloudScene";
 import { HandScene } from "@/components/scenes/HandScene";
-import { ContactScene } from "@/components/scenes/ContactScene";
 import { INTRO_SEEN_KEY, IntroName, PixelNameMark } from "@/components/IntroName";
 import { bio, community, journey, links, projects, type Entry } from "@/data/portfolio";
-import { HOME_DESCRIPTION, HOME_TITLE, HOME_URL, KEYWORDS, PROFILE_JSON_LD } from "@/lib/seo";
+import {
+  EMAIL,
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  HOME_URL,
+  KEYWORDS,
+  PROFILE_JSON_LD,
+} from "@/lib/seo";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -260,9 +266,34 @@ function Index() {
           marker={(entry) => `▸ ${entry.when}`}
         />
         <EntryList id="journey" title="Journey" entries={journey} marker={(entry) => entry.when} />
-      </div>
 
-      <ContactScene />
+        <footer id="contact" className="md:pt-16">
+          <h2 className={`${TITLE} text-[min(12.2vw,9.2rem)] leading-none whitespace-nowrap`}>
+            Have an idea?
+          </h2>
+          <p className="mt-4 text-xl tracking-[-0.03em] text-foreground/75 md:mt-6 md:text-4xl">
+            Let&rsquo;s build it together.
+          </p>
+          <a
+            href={`mailto:${EMAIL}`}
+            className={`${TEXT_LINK} mt-14 inline-block text-xl tracking-[-0.03em] md:mt-24 md:text-4xl`}
+          >
+            {EMAIL}
+          </a>
+          <div className="mt-10 flex flex-wrap items-baseline gap-x-7 gap-y-4 text-sm md:mt-12">
+            {links
+              .filter((link) => link.label !== "Email")
+              .map((link) => (
+                <a key={link.label} href={link.href} rel={link.rel} className={TEXT_LINK}>
+                  {link.label}
+                </a>
+              ))}
+            <span className="ml-auto text-xs tracking-[0.3em] text-muted-foreground">
+              end of file
+            </span>
+          </div>
+        </footer>
+      </div>
     </main>
   );
 }
