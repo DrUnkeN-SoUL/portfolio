@@ -20,7 +20,7 @@ import {
 const VIEW_HEIGHT = 10;
 const FOV = 26;
 const DISTANCE = VIEW_HEIGHT / 2 / Math.tan(MathUtils.degToRad(FOV / 2));
-const PORTRAIT_ASPECT = 1350 / 1512;
+const PORTRAIT_ASPECT = 1523 / 1512;
 /** How far the relief comes out of the page, for a portrait 1 unit tall. */
 const RELIEF = 0.34;
 
@@ -40,7 +40,7 @@ export async function createPortraitStage(canvas: HTMLCanvasElement) {
   const scene = new Scene();
   const camera = new PerspectiveCamera(FOV, 1, 0.5, 100);
 
-  // The painting is pushed out of the page by its depth map.
+  // The drawing is pushed out of the page by its depth map.
   const relief = new MeshBasicMaterial({ map: portrait, transparent: true, side: DoubleSide });
   relief.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, { uDepth: { value: depth } });
@@ -111,11 +111,11 @@ export async function createPortraitStage(canvas: HTMLCanvasElement) {
       camera.position.set(Math.sin(orbit) * pull, Math.sin(rise) * pull, Math.cos(orbit) * pull);
       camera.lookAt(0, 0, 0);
 
-      const height = narrow ? Math.min(5.9, (right * 2) / 0.8) : 10.6;
+      const height = narrow ? Math.min(5.9, (right * 2) / 0.8) : 11.9;
       face.scale.setScalar(height);
       face.position.set(
-        narrow ? right - height * PORTRAIT_ASPECT * 0.44 : right - height * PORTRAIT_ASPECT * 0.46,
-        narrow ? -2.9 + height / 2 : -5.5 + height / 2 - 0.15,
+        narrow ? right - height * PORTRAIT_ASPECT * 0.44 : right - height * PORTRAIT_ASPECT * 0.47,
+        narrow ? -2.9 + height / 2 : 5.5 - height / 2,
         0,
       );
 

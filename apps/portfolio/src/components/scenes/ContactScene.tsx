@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { links } from "@/data/portfolio";
 import { EMAIL } from "@/lib/seo";
 
-/** A painted portrait in 3D that turns to settle as the visitor scrolls to the end. */
+/** A drawn portrait in 3D that turns to settle as the visitor scrolls to the end. */
 export function ContactScene() {
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -101,14 +101,14 @@ export function ContactScene() {
         <canvas
           ref={canvasRef}
           aria-hidden="true"
-          className="absolute inset-0 size-full opacity-0 transition-opacity duration-1000 not-wide:mask-b-from-58% not-wide:mask-b-to-76%"
+          className="absolute inset-0 size-full opacity-0 transition-opacity duration-1000 not-wide:mask-b-from-56% not-wide:mask-b-to-72%"
         />
         <div className="absolute inset-x-5 top-[7svh] wide:top-[9svh] wide:left-8">
-          <h2 className="text-[min(13.2vw,9svh)] leading-none font-semibold tracking-[-0.075em] wide:text-[min(13vw,(100vw-max(80svh,28.8rem))/3.9)] wide:leading-[0.9]">
+          <h2 className="text-[min(13.2vw,9svh)] leading-none font-semibold tracking-[-0.075em] wide:text-[min(13vw,(100vw-max(92svh,33rem))/3.9)] wide:leading-[0.9]">
             Have an <br className="not-wide:hidden" />
             idea?
           </h2>
-          <p className="mt-3 text-[min(6vw,4svh)] leading-tight tracking-[-0.05em] wide:mt-[3svh] wide:text-[min(2.6vw,4.6svh)]">
+          <p className="mt-3 text-[min(6vw,4svh)] leading-tight tracking-[-0.05em] wide:mt-[3svh] wide:text-[min(2.6vw,4.6svh,(100vw-max(92svh,33rem))/18)]">
             Let&rsquo;s build it together.
           </p>
         </div>
